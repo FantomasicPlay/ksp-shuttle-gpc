@@ -1,0 +1,7 @@
+bin/
+obj/
+*.ksm
+*.dll
+*.pdb
+*.bak*
+*.log
