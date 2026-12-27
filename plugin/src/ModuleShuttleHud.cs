@@ -23,7 +23,6 @@ namespace ShuttleHud
         float seenAt = -99, probeAt = -99;
         double elevation, alpha, bank, flare;
         double[] lat, lon, alt;
-        bool uiHidden;
         Material mat;
         GUIStyle style;
 
@@ -42,22 +41,14 @@ namespace ShuttleHud
                     lon[i] = double.Parse(a[2 * i + 1], CultureInfo.InvariantCulture);
                 }
             }
-            GameEvents.onHideUI.Add(Hide);
-            GameEvents.onShowUI.Add(Show);
         }
 
         void OnDestroy()
         {
-            GameEvents.onHideUI.Remove(Hide);
-            GameEvents.onShowUI.Remove(Show);
             if (mat != null) Destroy(mat);
         }
 
-        void Hide() => uiHidden = true;
-
-        void Show() => uiHidden = false;
-
-        bool Visible => HighLogic.LoadedSceneIsFlight && !uiHidden && vessel != null && vessel == FlightGlobals.ActiveVessel
+        bool Visible => HighLogic.LoadedSceneIsFlight && vessel != null && vessel == FlightGlobals.ActiveVessel
             && Time.time - seenAt < 3 && CameraManager.Instance != null
             && (Inside || CameraManager.Instance.currentCameraMode == CameraManager.CameraMode.Flight);
 
@@ -116,7 +107,7 @@ namespace ShuttleHud
             if (!inside && declutter == 3) return;
             Transform rt = vessel.ReferenceTransform;
             Vector3 pos = inside ? cam.transform.position : vessel.CoM;
-            float px = Screen.height / 1080f, deg = 17 * px, cx = Screen.width * 0.5f, cy = 62 * px + 4 * deg;
+            float px = Screen.height / 1080f, deg = 17 * px, cx = Screen.width * 0.5f, cy = 122 * px + 4 * deg;
             double k = 1 - Mathf.Exp(-Time.deltaTime * 6);
             alpha += (state.alphaCmd - alpha) * k;
             bank += (state.bankCmd - bank) * k;

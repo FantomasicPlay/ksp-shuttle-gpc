@@ -164,8 +164,9 @@ function ShCsPanel {
 function ShCsLt {
     local s is list(not ShCsP, ShCsP, not ShCsR, ShCsR, not ShCsB, ShCsB, ShFoc = 1, ShFoc = 2).
     for i in range(0, ShCsBt:length) {
-        if ShCsSt[i] <> s[i] {
-            set ShCsSt[i] to s[i].
+        local lt is choose 1 if s[i] else 0.
+        if ShCsSt[i] <> lt {
+            set ShCsSt[i] to lt.
             local im is ShIm + "c_" + (choose "crt" + (i - 5) if i > 5 else choose "auto" if mod(i, 2) = 0 else choose "man" if i = 5 else "css") + (choose "_1" if s[i] else "_0").
             local b is ShCsBt[i].
             for st in list(b:style:normal, b:style:on, b:style:focused, b:style:focused_on, b:style:hover, b:style:hover_on, b:style:active, b:style:active_on) {

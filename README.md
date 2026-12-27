@@ -47,7 +47,7 @@ Also required: Sol at Quarter scale, Katniss's Cape Canaveral, Benjee10 Shuttle 
 | Deorbit burn | `OPS 302 PRO`, `ITEM 27 EXEC`, then `EXEC` within 15 seconds of ignition |
 | Entry and landing | automatic |
 
-The head-up display appears during the approach, in the cockpit view and in the exterior view. `Alt+H` removes symbols step by step.
+The head-up display appears during the approach, in the cockpit view and in the exterior view. `Alt+H` removes symbols step by step. `F2` does not hide it.
 
 ## Build the HUD plugin
 

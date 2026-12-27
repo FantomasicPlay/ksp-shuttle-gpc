@@ -67,7 +67,7 @@ function ShSpMs {
 
 function ShSpHead {
     parameter n, t.
-    ShSet(1, ShPut(ShPut(ShPut("", 2, ShMM + "1/" + n + "/"), 20, t), 39, ShClock(time:seconds - ShT0))).
+    ShSet(1, ShPut(ShPut(ShPut("", 2, ShMM + "1/" + n + "/"), 20, t), 39, ShClock(ShMet()))).
 }
 
 function ShSpMap {

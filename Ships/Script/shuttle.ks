@@ -108,6 +108,10 @@ function Sh2 {
     return s.
 }
 
+function ShMet {
+    return choose time:seconds - ShT0 if ShT0Set else 0.
+}
+
 function ShClock {
     parameter t.
     set t to floor(abs(t)).
@@ -944,7 +948,7 @@ function ShErrs {
 function ShHead {
     parameter t.
     local a is ShPut(ShPut(ShPut("", 1, ShMM + "1/"), 18, t), 35, choose "5" if ShMM <= 103 else "1").
-    ShSet(1, ShPut(a, 39, ShClock(choose time:seconds - ShT0 if ShT0Set else 0))).
+    ShSet(1, ShPut(a, 39, ShClock(ShMet()))).
 }
 
 function ShDrawT1 {

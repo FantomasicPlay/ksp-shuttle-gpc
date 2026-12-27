@@ -89,7 +89,7 @@ function ShMedLog {
     if ShMsg = ShFaultPv return.
     set ShFaultPv to ShMsg.
     if ShMsg = "" or ShMsg = "COMPUTING" return.
-    ShFaults:insert(0, list(time:seconds - ShT0, ShMsg)).
+    ShFaults:insert(0, list(ShMet(), ShMsg)).
     if ShFaults:length > 15 ShFaults:remove(15).
 }
 
@@ -106,7 +106,7 @@ function ShDrawPfd {
     local ps is body:atm:altitudepressure(altitude) * constant:atmtokpa.
     local mc is "    ".
     if ps > 0.000001 and qk > 0.001 set mc to ShFix(sqrt(qk / 0.7 / ps), 2).
-    ShSet(1, ShPut(ShPut("", 21, "A/E PFD"), 39, ShClock(time:seconds - ShT0))).
+    ShSet(1, ShPut(ShPut("", 21, "A/E PFD"), 39, ShClock(ShMet()))).
     ShSet(3, "  KEAS         R " + ShPadL(round(rl), 4) + "  P " + ShPadL(round(pt), 4) + "  Y " + ShPadL(round(hd), 3) + "       H").
     ShSet(4, ShPadL(round(sqrt(2 * qk * 1000 / 1.225) * 1.944), 6) + ShPadL(ShFix(altitude / 1000, 1), 44)).
     ShSet(7, ShPut("  M/VR", 46, "HDOT")).
@@ -135,7 +135,7 @@ function ShDrawPfd {
 }
 
 function ShDrawOmp {
-    ShSet(1, ShPut(ShPut("", 21, "OMS / MPS"), 39, ShClock(time:seconds - ShT0))).
+    ShSet(1, ShPut(ShPut("", 21, "OMS / MPS"), 39, ShClock(ShMet()))).
     local lf is 0.
     local mo is 0.
     for rs in ship:resources {
@@ -164,7 +164,7 @@ function ShDrawOmp {
 }
 
 function ShDrawSpi {
-    ShSet(1, ShPut(ShPut("", 17, "SURFACE POSITION"), 39, ShClock(time:seconds - ShT0))).
+    ShSet(1, ShPut(ShPut("", 17, "SURFACE POSITION"), 39, ShClock(ShMet()))).
     ShSet(3, ShPut(ShPut(ShPut("", 9, "ELEVONS  DEG"), 28, "BDY FLP"), 39, "RUDDER  DEG")).
     ShSet(4, ShPut(ShPut("", 4, "L OB  L IB  R IB  R OB"), 30, "DEG")).
     local up0 is choose ShTaU[0] if ShTaOn else 0.
@@ -187,7 +187,7 @@ function ShDrawSpi {
 }
 
 function ShDrawFlt {
-    ShSet(1, ShPut(ShPut("", 21, "FAULT SUMM"), 39, ShClock(time:seconds - ShT0))).
+    ShSet(1, ShPut(ShPut("", 21, "FAULT SUMM"), 39, ShClock(ShMet()))).
     ShSet(3, "  TIME          MESSAGE").
     for i in range(0, 15) ShSet(5 + i, choose "  " + ShClock(ShFaults[i][0]) + "  " + ShFaults[i][1] if i < ShFaults:length else "").
 }
